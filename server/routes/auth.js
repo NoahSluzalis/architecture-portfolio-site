@@ -3,8 +3,8 @@ const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { body, validationResult } = require("express-validator");
-
 const User = require("../models/User");
+const { authenticateUser } = require("../middleware/auth");
 
 const router = express.Router();
 
@@ -156,6 +156,32 @@ router.post("/login", async (req, res) => {
 
         res.status(500).json({
             message: "Login failed."
+        });
+    }
+});
+
+// GET CURRENT USER
+router.get("/me", authenticateUser, async (req, res) => {
+    try {
+        const user = await User.findById(req.user.userId)
+            .select("fullName email role");
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User account not found."
+            });
+        }
+
+        res.json({
+            success: true,
+            user
+        });
+
+    } catch (error) {
+        console.error("Get current user error:", error);
+
+        res.status(500).json({
+            message: "Unable to retrieve account information."
         });
     }
 });
