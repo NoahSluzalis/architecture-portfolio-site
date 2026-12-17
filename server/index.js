@@ -18,6 +18,9 @@ app.use(cookieParser());
 // Serve frontend files
 app.use(express.static(path.join(__dirname, "../public")));
 
+// Authentication routes
+app.use("/api/auth", require("./routes/auth"));
+
 // Test API endpoint
 app.get("/api/health", (req, res) => {
     res.json({
