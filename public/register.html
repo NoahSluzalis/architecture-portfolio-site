@@ -4,59 +4,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Create Account | Driscoll Architecture</title>
-
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/auth.js" defer></script>
 </head>
 <body>
 
-    <header>
-        <h1>Driscoll Architecture</h1>
+<header class="site-header">
+    <div class="nav-container">
+        <a href="index.html" class="logo">
+            DRISCOLL
+            <span>Architecture</span>
+        </a>
+
         <nav>
-            <a href="index.html">Home</a>
-            <a href="login.html">Sign In</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="book.html">Appointments</a></li>
+            </ul>
         </nav>
-    </header>
 
-    <main>
-        <h2>Create Your Account</h2>
+        <div class="nav-actions">
+            <a href="login.html" class="btn btn-outline">Sign In</a>
+        </div>
+    </div>
+</header>
 
-        <form id="registerForm">
-            <label for="fullName">Full Name</label>
-            <input
-                type="text"
-                id="fullName"
-                required
-            >
+<main>
+    <section class="form-section">
+        <div class="form-card">
 
-            <label for="email">Email</label>
-            <input
-                type="email"
-                id="email"
-                required
-            >
+            <p class="eyebrow">Welcome</p>
+            <h1>Create Your Account</h1>
 
-            <label for="password">Password</label>
-            <input
-                type="password"
-                id="password"
-                minlength="8"
-                required
-            >
+            <p class="form-description">
+                Create an account to request appointments and manage
+                your architectural project consultations.
+            </p>
 
-            <button type="submit">Create Account</button>
+            <form id="registerForm">
 
-            <p id="message"></p>
-        </form>
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        placeholder="Enter your full name"
+                        required
+                        minlength="2"
+                    >
+                </div>
 
-        <p>
-            Already have an account?
-            <a href="login.html">Sign in</a>
-        </p>
-    </main>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        required
+                    >
+                </div>
 
-    <script src="js/auth.js"></script>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="At least 8 characters"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn">
+                    Create Account
+                </button>
+
+                <p id="message" class="message" role="status"></p>
+
+            </form>
+
+            <div class="form-footer">
+                Already have an account?
+                <a href="login.html">Sign in here</a>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>&copy; 2026 Driscoll Architecture. All rights reserved.</p>
+    </div>
+</footer>
 
 </body>
 </html>
